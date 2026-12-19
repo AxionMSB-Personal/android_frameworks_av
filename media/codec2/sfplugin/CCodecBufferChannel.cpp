@@ -1475,7 +1475,7 @@ void CCodecBufferChannel::feedInputBufferIfAvailable() {
         if (now - mLastPipelineActiveTs > kPipelinePausedTimeoutMs) {
             ALOGV("[WA] long time elapsed since last input queued, let's queue a specific work to "
                     "HAL to notify something");
-            mLastInputBufferAvailableTs = now;
+            mLastPipelineActiveTs = now;
             queueDummyWork();
         }
     }
